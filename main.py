@@ -7,7 +7,12 @@ def main():
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     fpsClock = pygame.time.Clock()
+
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
     dt = 0
+    player.containers = (updatable,drawable)
     player1 = player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
 
     while True:
@@ -19,8 +24,10 @@ def main():
         # Draws black screen, refreshes with flip
         screen.fill("black")
 
-        player1.draw(screen)
-        player1.update(dt)
+        for drawn in drawable:
+            drawn.draw(screen)
+        
+        updatable.update(dt)
 
         # This does a thing that actually refreshes the screen
         pygame.display.flip()
