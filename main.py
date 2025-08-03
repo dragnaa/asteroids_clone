@@ -1,6 +1,6 @@
 import pygame
-from player import *
-from constants import *
+from player import player
+from constants import SCREEN_HEIGHT,SCREEN_WIDTH
 
 def main():
     pygame.init()
@@ -18,7 +18,11 @@ def main():
         
         # Draws black screen, refreshes with flip
         screen.fill("black")
+
         player1.draw(screen)
+        player1.update(dt)
+
+        # This does a thing that actually refreshes the screen
         pygame.display.flip()
         
         # Sets delta time with result of tick / 1000, and also ticks 
