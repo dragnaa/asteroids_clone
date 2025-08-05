@@ -1,5 +1,7 @@
 import pygame
-from player import player
+from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 from constants import SCREEN_HEIGHT,SCREEN_WIDTH
 
 def main():
@@ -10,10 +12,15 @@ def main():
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
     dt = 0
-    player.containers = (updatable,drawable)
-    player1 = player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+    Player.containers = (updatable,drawable)
+    player1 = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+
+    Asteroid.containers = (asteroids,updatable,drawable)
+    AsteroidField.containers = (updatable)
+    asteroidfield1 = AsteroidField()
 
     while True:
         # Allows player to quit using close button breaking infinite loop
@@ -34,11 +41,6 @@ def main():
         
         # Sets delta time with result of tick / 1000, and also ticks 
         dt = fpsClock.tick(60) / 1000
-
-    print("Starting Asteroids!")
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
-
 
 if __name__ == "__main__":
     main()
