@@ -9,6 +9,8 @@ def main():
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     fpsClock = pygame.time.Clock()
+    font = pygame.font.SysFont("Arial", 30)
+    text_surface = font.render("GAME OVER!", True, (255, 255, 255))
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
@@ -35,6 +37,14 @@ def main():
             drawn.draw(screen)
         
         updatable.update(dt)
+
+        # Detect collisions
+        for asteroid in asteroids:
+            if player1.checkcollide(asteroid):
+                screen.blit(text_surface, (600, 360))
+                pygame.display.flip()
+                pygame.time.wait(2000)
+                return
 
         # This does a thing that actually refreshes the screen
         pygame.display.flip()
