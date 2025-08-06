@@ -52,7 +52,7 @@ def main():
             for shot in shots:
                 if asteroid.checkcollide(shot):
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()
 
         # This does a thing that actually refreshes the screen
         pygame.display.flip()
