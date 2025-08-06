@@ -16,6 +16,7 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     dt = 0
     Player.containers = (updatable,drawable)
@@ -25,7 +26,7 @@ def main():
     AsteroidField.containers = (updatable)
     asteroidfield1 = AsteroidField()
 
-    Shot.containers = (updatable,drawable)
+    Shot.containers = (updatable,drawable,shots)
 
     while True:
         # Allows player to quit using close button breaking infinite loop
@@ -48,6 +49,10 @@ def main():
                 pygame.display.flip()
                 pygame.time.wait(2000)
                 return
+            for shot in shots:
+                if asteroid.checkcollide(shot):
+                    shot.kill()
+                    asteroid.kill()
 
         # This does a thing that actually refreshes the screen
         pygame.display.flip()
