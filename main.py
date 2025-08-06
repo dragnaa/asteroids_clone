@@ -2,6 +2,7 @@ import pygame
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 from constants import SCREEN_HEIGHT,SCREEN_WIDTH
 
 def main():
@@ -23,6 +24,8 @@ def main():
     Asteroid.containers = (asteroids,updatable,drawable)
     AsteroidField.containers = (updatable)
     asteroidfield1 = AsteroidField()
+
+    Shot.containers = (updatable,drawable)
 
     while True:
         # Allows player to quit using close button breaking infinite loop
